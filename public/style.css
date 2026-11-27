@@ -1,0 +1,293 @@
+:root {
+  --bg: #080b10;
+  --panel: rgba(16, 21, 32, 0.94);
+  --panel-border: rgba(212, 175, 55, 0.35);
+  --accent: #e0ba45;
+  --accent-dim: rgba(224, 186, 69, 0.16);
+  --text: #f1f5f9;
+  --muted: #8b9bb4;
+  --card-bg: rgba(25, 33, 49, 0.85);
+  --card-hover: rgba(38, 49, 72, 0.95);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  touch-action: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+#viewport-wrap {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  background: radial-gradient(circle at center, #1b2232 0%, #07090e 100%);
+  overflow: hidden;
+}
+
+#canvas-container {
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+}
+#canvas-container:active {
+  cursor: grabbing;
+}
+
+/* Minimal In-Game HUD */
+#top-hud {
+  position: absolute;
+  top: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  z-index: 20;
+  pointer-events: none;
+  width: min(94vw, 440px);
+}
+
+.hud-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: rgba(12, 16, 25, 0.86);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  padding: 6px 8px 6px 14px;
+  border-radius: 999px;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
+  pointer-events: auto;
+}
+
+.turn-pill {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.dice-badge {
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 700;
+  padding-left: 8px;
+  border-left: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.turn-dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  flex-shrink: 0;
+}
+.turn-dot.white  { background: #f8f6f0; box-shadow: 0 0 8px rgba(255, 255, 255, 0.75); }
+.turn-dot.black  { background: #181b22; box-shadow: 0 0 8px rgba(224, 186, 69, 0.65); }
+.turn-dot.red    { background: #e11d48; box-shadow: 0 0 8px rgba(225, 29, 72, 0.85); }
+.turn-dot.green  { background: #10b981; box-shadow: 0 0 8px rgba(16, 185, 129, 0.85); }
+.turn-dot.yellow { background: #f59e0b; box-shadow: 0 0 8px rgba(245, 158, 11, 0.85); }
+
+.ctrl-btn {
+  appearance: none;
+  background: var(--card-bg);
+  color: var(--text);
+  border: 1px solid transparent;
+  padding: 7px 16px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.15s ease, filter 0.15s ease, background 0.15s ease;
+  white-space: nowrap;
+}
+
+.ctrl-btn.restart {
+  background: linear-gradient(135deg, #e5c158, #b2871e);
+  color: #111318;
+  border: 1px solid #f0d47a;
+  box-shadow: 0 4px 14px rgba(212, 175, 55, 0.28);
+}
+.ctrl-btn.restart:hover {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+}
+.ctrl-btn.restart:active {
+  transform: translateY(0);
+}
+
+.event-toast {
+  background: rgba(16, 21, 32, 0.94);
+  border: 1px solid var(--accent);
+  color: #fde68a;
+  padding: 6px 14px;
+  border-radius: 10px;
+  font-size: 12px;
+  font-weight: 700;
+  text-align: center;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+}
+
+/* Modals */
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(5, 8, 14, 0.72);
+  backdrop-filter: blur(10px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  padding: 16px;
+}
+
+.modal-card {
+  background: var(--panel);
+  border: 1px solid var(--panel-border);
+  border-radius: 20px;
+  padding: 26px 24px 22px;
+  text-align: center;
+  box-shadow: 0 28px 65px rgba(0, 0, 0, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  width: min(92vw, 390px);
+}
+
+.crest-badge {
+  width: 42px;
+  height: 42px;
+  margin: 0 auto 10px;
+  border-radius: 12px;
+  background: var(--accent-dim);
+  border: 1px solid var(--panel-border);
+  color: var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+}
+
+.modal-card h2 {
+  color: var(--accent);
+  font-size: 21px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  margin-bottom: 4px;
+}
+
+.modal-card p, .setup-sub {
+  color: var(--muted);
+  font-size: 13px;
+  margin-bottom: 20px;
+}
+
+.setup-group {
+  text-align: left;
+  margin-bottom: 16px;
+}
+
+.setup-group label {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+
+.option-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+}
+
+.option-grid.two-col {
+  grid-template-columns: 1fr 1fr;
+}
+
+.opt-btn {
+  appearance: none;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 2px;
+  width: 100%;
+  background: var(--card-bg);
+  color: var(--text);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 12px;
+  padding: 11px 14px;
+  cursor: pointer;
+  text-align: left;
+  transition: all 0.16s ease;
+}
+
+.option-grid.two-col .opt-btn {
+  align-items: center;
+  text-align: center;
+  padding: 11px 10px;
+}
+
+.opt-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.opt-desc {
+  font-size: 11px;
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.opt-btn:hover {
+  background: var(--card-hover);
+  border-color: rgba(224, 186, 69, 0.45);
+}
+
+.opt-btn.active {
+  background: var(--accent-dim);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px rgba(224, 186, 69, 0.25) inset;
+}
+
+.opt-btn.active .opt-title {
+  color: var(--accent);
+}
+
+.start-btn {
+  width: 100%;
+  padding: 12px 16px;
+  font-size: 14px;
+  border-radius: 12px;
+  margin-top: 6px;
+}
+
+.hidden {
+  display: none !important;
+}
+
+@media (max-width: 600px) {
+  #top-hud { top: 10px; }
+  .turn-pill { font-size: 12px; }
+  .ctrl-btn { padding: 6px 12px; font-size: 11px; }
+  .modal-card { padding: 20px 18px 18px; border-radius: 16px; }
+  .modal-card h2 { font-size: 19px; }
+  .opt-btn { padding: 10px 12px; }
+}

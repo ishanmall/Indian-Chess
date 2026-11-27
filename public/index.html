@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>3D Chaturanga &amp; Chaturaji</title>
+  <link rel="stylesheet" href="style.css?v=2" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+</head>
+<body>
+  <main id="viewport-wrap">
+    <div id="canvas-container"></div>
+
+    <div id="top-hud" class="hidden">
+      <div class="hud-bar">
+        <div class="turn-pill">
+          <span class="turn-dot white" id="turn-dot"></span>
+          <span id="turn-text">White</span>
+          <span id="dice-badge" class="dice-badge hidden"></span>
+        </div>
+        <button class="ctrl-btn restart" id="btn-restart">Restart</button>
+      </div>
+      <div class="event-toast hidden" id="event-toast"></div>
+    </div>
+  </main>
+
+  <div id="setup-modal" class="modal">
+    <div class="modal-card setup-card">
+      <div class="crest-badge">⚔</div>
+      <h2>Chaturanga &amp; Chaturaji</h2>
+      <p class="setup-sub">Select your ancient Indian ruleset</p>
+
+      <div class="setup-group">
+        <label>Game Mode</label>
+        <div class="option-grid">
+          <button type="button" class="opt-btn active" data-rule="chaturanga">
+            <span class="opt-title">Chaturanga (2P)</span>
+            <span class="opt-desc">2 Kings · Traditional 1v1</span>
+          </button>
+          <button type="button" class="opt-btn" data-rule="chaturaji_dice">
+            <span class="opt-title">Dice Chaturaji (4P)</span>
+            <span class="opt-desc">4 Kings · 2v2 · 3D Pāśaka Die</span>
+          </button>
+          <button type="button" class="opt-btn" data-rule="chaturaji_free">
+            <span class="opt-title">Free Chaturaji (4P)</span>
+            <span class="opt-desc">4 Kings · 2v2 · No Dice</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="setup-group">
+        <label>Play Against</label>
+        <div class="option-grid two-col">
+          <button type="button" class="opt-btn active" data-play="ai">
+            <span class="opt-title">Computer</span>
+          </button>
+          <button type="button" class="opt-btn" data-play="pvp">
+            <span class="opt-title">Local Players</span>
+          </button>
+        </div>
+      </div>
+
+      <button type="button" id="btn-start" class="ctrl-btn restart start-btn">Start Match</button>
+    </div>
+  </div>
+
+  <div id="gameover-modal" class="modal hidden">
+    <div class="modal-card">
+      <h2 id="gameover-title">Victory</h2>
+      <p id="gameover-sub">Match complete.</p>
+      <button type="button" id="btn-rematch" class="ctrl-btn restart start-btn">New Match</button>
+    </div>
+  </div>
+
+  <script src="app.js?v=2"></script>
+</body>
+</html>
